@@ -1,0 +1,20 @@
+@if (loading) {<section class="loading-about"><div class="container"><div class="skeleton"></div></div></section>
+} @else if (error) {<section class="page-state"><div class="container state-card"><h1>About information unavailable</h1><p>We couldn't reach Strapi.</p><button class="btn btn-primary" (click)="retry()">Try again</button></div></section>
+} @else if (about) {
+  <section class="about-hero"><div class="container"><p class="kicker">About {{ about.organizationName }}</p><h1>{{ about.pageHeading }}</h1></div></section>
+  <section class="profile"><div class="container profile-grid">
+    @if (media(about.profileImageUrl || about.profileImage); as image) {<div class="profile-image"><img [src]="image" [alt]="about.organizationName || 'Organization'" /></div>}
+    <div class="profile-copy"><p class="section-label">Company profile</p><p>{{ about.companyDescription }}</p></div>
+  </div></section>
+  <section class="purpose"><div class="container purpose-grid">
+    <article><p class="section-label">Mission</p><h2>{{ about.mission }}</h2></article>
+    <article><p class="section-label">Vision</p><h2>{{ about.vision }}</h2></article>
+  </div></section>
+  @if (about.milestones?.length) {
+    <section class="timeline-section"><div class="container"><div class="timeline-head"><p class="section-label">Our journey</p><h2>Milestones</h2></div><div class="timeline">@for (item of about.milestones; track item.year) {<article><time>{{ item.year }}</time><div><h3>{{ item.title }}</h3><p>{{ item.description }}</p></div></article>}</div></div></section>
+  }
+  @if (about.team?.length) {
+    <section class="team"><div class="container"><div class="team-head"><p class="section-label">The team</p><h2>People behind the work</h2></div><div class="team-grid">@for (person of about.team; track person.name) {<article><div class="portrait"><span>{{ person.name?.charAt(0) }}</span></div><h3>{{ person.name }}</h3><p class="role">{{ person.role }}</p><p>{{ person.bio }}</p></article>}</div></div></section>
+  }
+}
+<section class="about-cta"><div class="container"><p class="section-label">Continue the conversation</p><h2>Ready to shape what comes next?</h2><a routerLink="/contact" class="btn btn-light">Contact us <span>↗</span></a></div></section>

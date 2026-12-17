@@ -1,0 +1,21 @@
+@if (loading) {<section class="contact-loading"><div class="container"><div class="skeleton"></div></div></section>
+} @else if (error) {<section class="page-state"><div class="container state-card"><h1>Contact information unavailable</h1><p>We couldn't reach Strapi.</p><button class="btn btn-primary" (click)="retry()">Try again</button></div></section>
+} @else {
+  <section class="contact-hero"><div class="container hero-grid"><p class="kicker">Contact Us</p><h1>{{ contact?.pageHeading || 'Start a conversation.' }}</h1><p>{{ contact?.subtitle || contact?.description }}</p></div></section>
+  <section class="contact-main"><div class="container contact-grid">
+    <aside>
+      <p class="section-label">Get in touch</p><h2>{{ contact?.description || 'Tell us what you are working toward.' }}</h2>
+      @if (contact?.email) {<div class="contact-detail"><span>Email</span><a [href]="'mailto:'+contact?.email">{{ contact?.email }}</a></div>}
+      @if (contact?.phone) {<div class="contact-detail"><span>Phone</span><a [href]="'tel:'+contact?.phone">{{ contact?.phone }}</a></div>}
+      @if (contact?.address) {<div class="contact-detail"><span>Office</span><p>{{ contact?.address }}</p></div>}
+    </aside>
+    <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+      <div class="form-row"><div class="field"><label for="fullName">Full name *</label><input id="fullName" formControlName="fullName" autocomplete="name" /><small *ngIf="invalid('fullName')">Enter a name between 2 and 100 characters.</small></div><div class="field"><label for="email">Email address *</label><input id="email" type="email" formControlName="email" autocomplete="email" /><small *ngIf="invalid('email')">Enter a valid email address.</small></div></div>
+      <div class="form-row"><div class="field"><label for="phone">Phone number</label><input id="phone" formControlName="phone" autocomplete="tel" /></div><div class="field"><label for="subject">Subject *</label><input id="subject" formControlName="subject" /><small *ngIf="invalid('subject')">Enter a subject (3–150 characters).</small></div></div>
+      <div class="field"><label for="message">Message *</label><textarea id="message" rows="7" formControlName="message"></textarea><small *ngIf="invalid('message')">Enter a message of at least 10 characters.</small></div>
+      <button class="submit-button" type="submit" [disabled]="sending || success">{{ sending ? 'Sending…' : success ? 'Submitted' : 'Send inquiry' }} <span>↗</span></button>
+      @if (success) {<p class="success" role="status">Thank you. Your inquiry was submitted successfully.</p>}
+      @if (submitError) {<p class="failure" role="alert">Submission failed. Please try again.</p>}
+    </form>
+  </div></section>
+}

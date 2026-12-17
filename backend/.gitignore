@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.cache/
+.strapi/
+.tmp/
+.env
+.env.*
+!.env.example
+public/uploads/*
+!public/uploads/.gitkeep

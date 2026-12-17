@@ -1,0 +1,63 @@
+@if (loading) {
+  <section class="loading-hero"><div class="container"><div class="skeleton hero-skeleton"></div></div></section>
+} @else if (error) {
+  <section class="page-state"><div class="container state-card"><span class="eyebrow">Content unavailable</span><h1>We couldn't load this page.</h1><p>Check that Strapi is running and the API is available.</p><button class="btn btn-primary" (click)="retry()">Try again</button></div></section>
+} @else if (home) {
+  <section class="hero">
+    <div class="hero-media">@if (media(home.coverImageUrl || home.coverImage); as cover) {<img [src]="cover" [alt]="home.headline || 'Nexa'" fetchpriority="high" />}<div class="hero-wash"></div></div>
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <p class="kicker"><span></span> Strategy · Design · Delivery</p>
+        <h1>{{ home.headline }}</h1>
+        <p class="lede">{{ home.subheadline }}</p>
+        <div class="hero-actions"><a class="btn btn-primary" [href]="home.primaryActionUrl || '/services'">{{ home.primaryActionText || 'Explore services' }} <span>↗</span></a></div>
+      </div>
+      <div class="hero-index" aria-hidden="true"><span>01</span><i></i><span>03</span></div>
+    </div>
+  </section>
+
+  <section class="intro">
+    <div class="container intro-grid">
+      <p class="section-label">Who we are</p>
+      <div><h2>{{ home.introTitle }}</h2><p>{{ home.introDescription }}</p></div>
+    </div>
+  </section>
+
+  @if (home.highlights?.length) {
+    <section class="capabilities">
+      <div class="container">
+        <div class="cap-heading"><p class="section-label">Capabilities</p><h2>Built for meaningful progress</h2></div>
+        <div class="cap-grid">@for (item of home.highlights; track item.title) {<article><span>0{{ $index + 1 }}</span><h3>{{ item.title }}</h3><p>{{ item.description }}</p></article>}</div>
+      </div>
+    </section>
+  }
+
+  @if (services.length) {
+    <section class="services-preview">
+      <div class="container">
+        <div class="preview-head"><div><p class="section-label">Selected services</p><h2>{{ home.servicesTitle || 'How we help' }}</h2></div><p>{{ home.servicesDescription }}</p></div>
+        <div class="preview-list">@for (item of services; track item.documentId || item.id) {
+          <a class="preview-row" routerLink="/services">
+            <span class="preview-number">0{{ $index + 1 }}</span>
+            @if (media(item.thumbnailUrl || item.thumbnail); as image) {<img [src]="image" [alt]="item.title || 'Service'" loading="lazy" />}
+            <div><small>{{ item.category }}</small><h3>{{ item.title }}</h3><p>{{ item.summary }}</p></div>
+            <b>↗</b>
+          </a>
+        }</div>
+      </div>
+    </section>
+  }
+
+  @if (home.whyTitle) {
+    <section class="why"><div class="container why-grid">
+      <div><p class="section-label">Our approach</p><h2>{{ home.whyTitle }}</h2><p>{{ home.whyDescription }}</p></div>
+      <div class="why-items">@for (item of home.whyItems || []; track item.title) {<article><span>+</span><div><h3>{{ item.title }}</h3><p>{{ item.description }}</p></div></article>}</div>
+    </div></section>
+  }
+
+  @if (home.statistics?.length) {<section class="stats"><div class="container">@for (stat of home.statistics; track stat.label) {<div><strong>{{ stat.value }}</strong><span>{{ stat.label }}</span></div>}</div></section>}
+
+  @if (media(home.featuredVisualUrl); as featured) {<section class="feature-image"><img [src]="featured" alt="" loading="lazy" /></section>}
+
+  <section class="contact-cta"><div class="container"><p class="section-label">Start a conversation</p><h2>{{ home.contactTitle }}</h2><p>{{ home.contactDescription }}</p><a class="btn btn-light" routerLink="/contact">{{ home.contactActionText || 'Contact us' }} <span>↗</span></a></div></section>
+}

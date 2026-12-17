@@ -1,0 +1,23 @@
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container nav">
+    <a class="brand" routerLink="/" (click)="menuOpen=false" aria-label="Nexa home"><span class="brand-mark">N</span><span>Nexa</span></a>
+    <button class="menu-button" type="button" [attr.aria-expanded]="menuOpen" aria-controls="primary-navigation" (click)="menuOpen=!menuOpen"><span></span><span></span><span class="sr-only">Toggle navigation</span></button>
+    <nav id="primary-navigation" [class.open]="menuOpen" aria-label="Primary navigation">
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}" (click)="menuOpen=false">Home</a>
+      <a routerLink="/services" routerLinkActive="active" (click)="menuOpen=false">Services</a>
+      <a routerLink="/about" routerLinkActive="active" (click)="menuOpen=false">About Us</a>
+      <a routerLink="/contact" routerLinkActive="active" (click)="menuOpen=false">Contact Us</a>
+      <a class="nav-contact" routerLink="/contact" (click)="menuOpen=false">Let's talk <span>↗</span></a>
+    </nav>
+  </div>
+</header>
+<main id="main"><router-outlet /></main>
+<footer class="site-footer">
+  <div class="container footer-top">
+    <div><a class="brand brand-light" routerLink="/"><span class="brand-mark">N</span><span>Nexa</span></a><p>Strategy, experience and technology for organizations moving with purpose.</p></div>
+    <div><p class="footer-label">Explore</p><a routerLink="/">Home</a><a routerLink="/services">Services</a><a routerLink="/about">About Us</a><a routerLink="/contact">Contact Us</a></div>
+    <div><p class="footer-label">Next</p><a routerLink="/contact">Start a conversation ↗</a></div>
+  </div>
+  <div class="container footer-bottom"><span>© {{ title() }}</span><span>CMS-powered corporate website</span></div>
+</footer>

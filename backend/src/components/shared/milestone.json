@@ -1,0 +1,1 @@
+{"collectionName":"components_shared_milestones","info":{"displayName":"Milestone","description":"Organization milestone"},"options":{},"attributes":{"year":{"type":"string","required":true},"title":{"type":"string","required":true},"description":{"type":"text","required":true},"image":{"type":"media","multiple":false,"allowedTypes":["images"]}}}

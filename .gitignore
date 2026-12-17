@@ -1,0 +1,30 @@
+# Dependencies and generated output
+**/node_modules/
+**/dist/
+**/.angular/
+**/.strapi/
+**/.tmp/
+**/coverage/
+**/build/
+**/out-tsc/
+
+# Local configuration and secrets
+**/.env
+**/.env.*
+!**/.env.example
+**/.vscode/
+**/.idea/
+
+# Local databases and logs
+*.db
+*.sqlite
+*.sqlite3
+*.log
+npm-debug.log*
+
+# Uploaded CMS files are runtime data
+/backend/public/uploads/*
+!/backend/public/uploads/.gitkeep
+
+# Local assessment artifact
+/220

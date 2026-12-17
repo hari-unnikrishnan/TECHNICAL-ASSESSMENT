@@ -1,0 +1,1 @@
+{"collectionName":"components_shared_highlights","info":{"displayName":"Highlight","description":"Featured capability"},"options":{},"attributes":{"title":{"type":"string","required":true},"description":{"type":"text","required":true},"icon":{"type":"media","multiple":false,"allowedTypes":["images"]},"imageAltText":{"type":"string"}}}

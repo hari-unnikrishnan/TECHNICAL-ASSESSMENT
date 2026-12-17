@@ -1,0 +1,30 @@
+@if (loading) {<section class="loading-page"><div class="container"><div class="skeleton title-skeleton"></div><div class="service-skeletons"><div class="skeleton"></div><div class="skeleton"></div></div></div></section>
+} @else if (error) {<section class="page-state"><div class="container state-card"><h1>Services unavailable</h1><p>We couldn't reach Strapi.</p><button class="btn btn-primary" (click)="retry()">Try again</button></div></section>
+} @else {
+  <section class="services-hero">
+    <div class="container hero-grid">
+      <div><p class="kicker">Capabilities / Nexa</p><h1>{{ page?.title || 'Services' }}</h1></div>
+      <div class="hero-copy"><p>{{ page?.subtitle }}</p><p>{{ page?.description }}</p></div>
+    </div>
+  </section>
+
+  <section class="catalog">
+    <div class="container">
+      @if (!items.length) {<div class="state-card"><h2>No services published</h2><p>Content editors can add service items in Strapi.</p></div>
+      } @else {
+        <div class="filter-bar" aria-label="Service categories"><span>Browse</span><div>@for (category of categories; track category) {<button type="button" [class.active]="activeCategory===category" (click)="activeCategory=category">{{ category }}</button>}</div></div>
+        <div class="listing">@for (item of visibleItems; track item.documentId || item.id || item.title) {
+          <article class="service-row">
+            <div class="service-media">@if (media(item.thumbnailUrl || item.thumbnail); as image) {<img [src]="image" [alt]="item.title || 'Service'" loading="lazy" />} @else {<div class="image-placeholder">{{ item.title?.charAt(0) }}</div>}</div>
+            <div class="service-copy"><small>{{ item.category }}</small><h2>{{ item.title }}</h2><p>{{ item.summary }}</p>
+              @if (item.detailedDescription) {<button type="button" (click)="toggle(item)" [attr.aria-expanded]="isExpanded(item)">{{ isExpanded(item) ? 'Close details' : 'View details' }} <span>{{ isExpanded(item) ? '−' : '+' }}</span></button>}
+              @if (isExpanded(item)) {<div class="details">{{ item.detailedDescription }}</div>}
+            </div>
+          </article>
+        }</div>
+      }
+    </div>
+  </section>
+
+  <section class="services-note"><div class="container"><p class="kicker">Our commitment</p><h2>One team, from the first question to the finished outcome.</h2><a routerLink="/contact" class="btn btn-light">Start a conversation <span>↗</span></a></div></section>
+}
